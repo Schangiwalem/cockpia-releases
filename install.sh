@@ -53,6 +53,13 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+# The paths given as typed (from where the command was typed), then everything from the root: the
+# commands run under Cockpia's accounts cannot enter the home it was typed in (2026-12-12: `git
+# config` under the AI's account stopped an update started from ~/cockpia-0.6.8).
+case "$PACKAGE" in ''|/*) ;; *) PACKAGE="$PWD/$PACKAGE" ;; esac
+case "$FROM" in ''|/*) ;; *) if [ -d "$FROM" ]; then FROM="$PWD/$FROM"; fi ;; esac
+cd /
+
 APP=/opt/cockpia/app
 NODE_DIR=/opt/cockpia/node
 DATA=/var/lib/cockpia
